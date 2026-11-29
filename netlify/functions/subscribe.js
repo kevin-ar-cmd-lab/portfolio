@@ -44,7 +44,7 @@ export async function handler(event) {
     };
   }
 
-  const apiKey = process.env.BREVO_API_KEY;
+  const apiKey = (process.env.BREVO_API_KEY || process.env.BREVO_KEY || process.env.BREVO_API || process.env.API_KEY || '').trim();
   const rawListId = process.env.BREVO_LIST_ID;
   const listId = Number.parseInt(rawListId || '5', 10);
   if (!apiKey) {

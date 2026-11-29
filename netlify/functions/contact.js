@@ -62,8 +62,8 @@ export async function handler(event) {
     };
   }
 
-  const apiKey = process.env.BREVO_API_KEY;
-  const senderEmail = process.env.BREVO_SENDER_EMAIL;
+  const apiKey = (process.env.BREVO_API_KEY || process.env.BREVO_KEY || process.env.BREVO_API || process.env.API_KEY || '').trim();
+  const senderEmail = (process.env.BREVO_SENDER_EMAIL || process.env.SENDER_EMAIL || '').trim();
   const senderName = process.env.BREVO_SENDER_NAME;
 
   // Ensure environment variables exist

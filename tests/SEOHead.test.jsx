@@ -33,7 +33,7 @@ describe('SEOHead', () => {
     const data = JSON.parse(script.innerHTML);
     expect(data['@type']).toBe('BlogPosting');
     expect(data.headline).toBe('Blog Post');
-    expect(data.author.name).toBe('Kevin Otieno');
+    expect(data.author.name).toBe('Kevin Juma');
   });
 
   it('renders org schema when schemaType is org', () => {
@@ -42,5 +42,19 @@ describe('SEOHead', () => {
     const data = JSON.parse(script.innerHTML);
     expect(data['@type']).toBe('Organization');
     expect(data.name).toBe('Kevin Digital Space');
+  });
+
+  it('renders absolute og:image and twitter card tags', () => {
+    render(<SEOHead seo={{ title: 'Projects', image: '/og/projects.png' }} />);
+    const og = document.querySelector('meta[property="og:image"]');
+    expect(og.getAttribute('content')).toMatch(/^https:\/\/.+\/og\/projects\.png$/);
+    const card = document.querySelector('meta[name="twitter:card"]');
+    expect(card.getAttribute('content')).toBe('summary_large_image');
+  });
+
+  it('renders a canonical link', () => {
+    render(<SEOHead seo={{ url: 'https://example.com/about' }} />);
+    const link = document.querySelector('link[rel="canonical"]');
+    expect(link.getAttribute('href')).toBe('https://example.com/about');
   });
 });

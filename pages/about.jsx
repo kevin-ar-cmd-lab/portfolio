@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaGitAlt, FaDatabase, FaMobileAlt, FaCloud } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
+import EmailLink from '../components/EmailLink';
 
 const skills = [
   { icon: FaReact, label: 'React', color: 'text-blue-500' },
@@ -122,10 +123,10 @@ export default function About() {
             I'm always open to discussing new opportunities and collaborating on exciting projects. Feel free to reach out!
           </p>
           <div className="text-center">
-            <a href="mailto:otienokevino100090@gmail.com"
+            <EmailLink
               className="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-full transition">
               Send an Email
-            </a>
+            </EmailLink>
           </div>
         </section>
 

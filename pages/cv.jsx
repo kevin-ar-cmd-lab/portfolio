@@ -1,6 +1,7 @@
 // pages/cv.jsx
 import Head from 'next/head';
 import { FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa';
+import EmailLink from '../components/EmailLink';
 
 export default function CV() {
   return (
@@ -16,9 +17,9 @@ export default function CV() {
         </p>
 
         <div className="flex justify-center gap-4 mt-4 text-blue-600 dark:text-blue-400">
-          <a href="mailto:otienokevino100090@gmail.com" className="hover:underline">
+          <EmailLink className="hover:underline" aria-label="Email Kevin Juma">
             <FaEnvelope />
-          </a>
+          </EmailLink>
           <a href="https://www.linkedin.com/in/kevin-otieno-juma-9868a6273/" target="_blank" rel="noreferrer">
             <FaLinkedin />
           </a>

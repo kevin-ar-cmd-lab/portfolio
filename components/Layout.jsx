@@ -1,5 +1,4 @@
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import SEOHead from './SEOHead';
@@ -8,14 +7,7 @@ import FitToScreenLayout from './FitToScreenLayout';
 
 export default function Layout({ children }) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kevinjuma.netlify.app';
-  const [hasMounted, setHasMounted] = useState(false);
   const router = useRouter();
-
-  useEffect(() => {
-    setHasMounted(true);
-  }, []);
-
-  if (!hasMounted) return null; // Prevent hydration mismatch
 
   const currentRoute = router.pathname;
   const normalizedRoute = currentRoute.toLowerCase();

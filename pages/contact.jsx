@@ -3,23 +3,30 @@ import Head from 'next/head';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp, faFacebookF, faGithub } from '@fortawesome/free-brands-svg-icons';
 import { faPhoneAlt, faBlog, faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import EmailLink from '../components/EmailLink';
 
 export default function ContactPage() {
   // Card component inlined
-  const Card = ({ title, icon, color, description, link, linkText }) => (
+  const Card = ({ title, icon, color, description, link, linkText, isEmail }) => (
     <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-2xl transform hover:scale-105 transition duration-300 ease-in-out">
       <h3 className={`text-2xl font-semibold mb-2 flex items-center ${color}`}>
         <FontAwesomeIcon icon={icon} className="mr-2 text-xl" /> {title}
       </h3>
       <p className="mb-4 text-gray-700 dark:text-gray-300">{description}</p>
-      <a
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-blue-600 dark:text-blue-400 hover:underline"
-      >
-        {linkText}
-      </a>
+      {isEmail ? (
+        <EmailLink className="text-blue-600 dark:text-blue-400 hover:underline">
+          {linkText}
+        </EmailLink>
+      ) : (
+        <a
+          href={link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-blue-600 dark:text-blue-400 hover:underline"
+        >
+          {linkText}
+        </a>
+      )}
     </div>
   );
 
@@ -82,7 +89,7 @@ export default function ContactPage() {
                 icon={faEnvelope}
                 color="text-red-500"
                 description="Send me an email anytime."
-                link="mailto:otienokevino100090@gmail.com"
+                isEmail
                 linkText="Send Email"
               />
 

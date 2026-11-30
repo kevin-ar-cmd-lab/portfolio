@@ -25,7 +25,9 @@ export default function Layout({ children }) {
     description: "Portfolio site for Kevin Juma, web developer and designer.",
     keywords: "kevin, portfolio, web developer, ui ux",
     image: "/logo.jpg",
-    url: siteUrl,
+    // Per-route canonical URL for pages without their own SEOData entry
+    // (e.g. /services/*, /cv).
+    url: `${siteUrl}${normalizedRoute === '/' ? '' : normalizedRoute}`,
   };
 
   const seoData = SEOData[normalizedRoute] || defaultSEO;

@@ -12,6 +12,11 @@ export default function SEOHead({ seo = {}, schemaType = 'webpage' }) {
     dateModified,
   } = seo;
 
+  // Social crawlers need absolute URLs for images.
+  const absoluteImage = /^https?:\/\//.test(image)
+    ? image
+    : `${siteUrl}${image.startsWith('/') ? '' : '/'}${image}`;
+
   let structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -26,10 +31,10 @@ export default function SEOHead({ seo = {}, schemaType = 'webpage' }) {
       "@type": "BlogPosting",
       headline: title,
       description,
-      image,
+      image: absoluteImage,
       author: {
         "@type": "Person",
-        name: "Kevin Otieno",
+        name: "Kevin Juma",
       },
       publisher: {
         "@type": "Organization",
@@ -67,10 +72,17 @@ export default function SEOHead({ seo = {}, schemaType = 'webpage' }) {
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
+      <link rel="canonical" href={url} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Kevin Juma" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={image} />
+      <meta property="og:image" content={absoluteImage} />
       <meta property="og:url" content={url} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={absoluteImage} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

@@ -36,10 +36,10 @@ export default function Testimonials() {
   return (
     <div className={darkMode ? 'bg-gray-900 text-gray-100' : 'bg-gray-50 text-gray-800'}>
       <Head>
-        <title>Client Testimonials | Kevin Otieno</title>
+        <title>Client Testimonials | Kevin Juma</title>
         <meta
           name="description"
-          content="See what clients say about working with Kevin Otieno."
+          content="See what clients say about working with Kevin Juma."
         />
       </Head>
 
